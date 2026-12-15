@@ -1,195 +1,175 @@
-a=10 
-b=20
-a+b=30
-name=adarsh
-age 23
+# 🍔 Food Delivery App
 
+A full-stack food delivery web application built using modern web technologies. The project provides user authentication and a foundation for browsing food and managing online food orders.
 
+## 🚀 Features
 
+- User Registration
+- User Login
+- Secure Password Hashing using bcrypt
+- JWT-Based Authentication
+- MongoDB Database Integration
+- RESTful API Architecture
+- Email Validation
+- Responsive Frontend
+- Backend API with Express.js
 
-import { useState } from "react";
-import {
-  Bot,
-  Send,
-  Plus,
-  MessageSquare,
-  Settings,
-  User,
-  Sparkles,
-  Menu,
-  Trash2
-} from "lucide-react";
+## 🛠️ Tech Stack
 
-import "./App.css";
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- CSS
 
-function App() {
-  const [messages, setMessages] = useState([]);
-  const [input, setInput] = useState("");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
+- Validator.js
+- CORS
 
-  const handleSend = () => {
-    const message = input.trim();
+## 📁 Project Structure
 
-    if (!message) return;
+```text
+Food-Delivery-App/
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   └── userController.js
+│   ├── models/
+│   │   └── User.js
+│   ├── routes/
+│   │   └── userRoute.js
+│   ├── server.js
+│   ├── .env
+│   └── package.json
+│
+└── README.md
+```
 
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        text: message,
-        sender: "user",
-      },
-    ]);
+## ⚙️ Installation & Setup
 
-    setInput("");
-  };
+### 1. Clone the Repository
 
-  const handleNewChat = () => {
-    setMessages([]);
-    setInput("");
-  };
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
 
-  return (
-    <div className="app">
+```bash
+cd Food-Delivery-App
+```
 
-      {/* Sidebar */}
-      <aside className={`sidebar ${sidebarOpen ? "" : "closed"}`}>
-        <div className="logo">
-          <div className="logo-icon">
-            <Bot size={25} />
-          </div>
-          <span>SupportMind <b>AI</b></span>
-        </div>
+### 2. Setup Backend
 
-        <button className="new-chat" onClick={handleNewChat}>
-          <Plus size={19} />
-          New Chat
-        </button>
+```bash
+cd backend
+npm install
+```
 
-        <div className="history">
-          <p className="section-title">YOUR CONVERSATIONS</p>
+### 3. Configure Environment Variables
 
-          <div className="history-item">
-            <MessageSquare size={17} />
-            <span>Previous conversations</span>
-          </div>
-        </div>
+Create a `.env` file inside the backend directory:
 
-        <div className="sidebar-left">
-          <button className="settings">
-            <Settings size={18} />
-            Settings
-          </button>
+```env
+PORT=4000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-          <div className="profile">
-            <div className="avatar">A</div>
-            <div>
-              <h4>My Account</h4>
-              <p>Free Plan</p>
-            </div>
-          </div>
-        </div>
-      </aside>
+Replace the placeholder values with your actual credentials.
 
-      {/* Main Chat */}
-      <main className="main">
+### 4. Start Backend
 
-        <header className="topbar">
-          <div className="topbar-left">
-            <button
-              className="menu-btn"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-            >
-              <Menu size={21} />
-            </button>
+```bash
+npm run server
+```
 
-            <span>SupportMind AI</span>
-          </div>
+Or:
 
-          <div className="status">
-            <span className="online-dot"></span>
-            Online
-          </div>
-        </header>
+```bash
+node server.js
+```
 
-        {/* Chat Messages */}
-        <section className="chat-area">
+### 5. Setup Frontend
 
-          {messages.length === 0 ? (
-            <div className="welcome">
-              <div className="welcome-icon">
-                <Sparkles size={35} />
-              </div>
+Open another terminal:
 
-              <h1>How can I help you today?</h1>
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-              <p>
-                Your intelligent support assistant is ready
-                to help you find answers.
-              </p>
+## 🔗 API Endpoints
 
-              <div className="suggestions">
-                <button onClick={() => setInput("How can I reset my password?")}>
-                  <MessageSquare size={17} />
-                  How can I reset my password?
-                </button>
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/user/register` | Register a new user |
+| POST | `/api/user/login` | Login an existing user |
+| GET | `/` | Check backend server status |
 
-                <button onClick={() => setInput("I need help with my account")}>
-                  <User size={17} />
-                  Help with my account
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="messages">
-              {messages.map((message) => (
-                <div className="message-row" key={message.id}>
-                  <div className="user-avatar">
-                    <User size={18} />
-                  </div>
+### Registration Request
 
-                  <div className="message-content">
-                    <span>You</span>
-                    <p>{message.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-        </section>
-
-        {/* Input Area */}
-        <div className="input-wrapper">
-          <div className="input-box">
-            <input
-              type="text"
-              placeholder="Message SupportMind AI..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleSend();
-              }}
-            />
-
-            <button
-              className="send-btn"
-              onClick={handleSend}
-              disabled={!input.trim()}
-              aria-label="Send message"
-            >
-              <Send size={19} />
-            </button>
-          </div>
-
-          <p className="input-note">
-            SupportMind AI can make mistakes. Please verify important information.
-          </p>
-        </div>
-
-      </main>
-    </div>
-  );
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "password123"
 }
+```
 
-export default App;
+### Successful Registration Response
+
+```json
+{
+  "success": true,
+  "token": "your_jwt_token",
+  "user": {
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+## 🔐 Security
+
+- Passwords are hashed before storing in MongoDB.
+- JWT tokens are generated for authentication.
+- Email addresses are validated.
+- Password length is checked during registration.
+- Sensitive credentials are stored in environment variables.
+
+## 🗄️ Database
+
+MongoDB is used to store application data.
+
+User information is managed through a Mongoose model.
+
+## 🎯 Project Goals
+
+- Learn full-stack web development.
+- Understand REST API development.
+- Implement database connectivity.
+- Build secure authentication systems.
+- Improve practical skills in React, Node.js, and MongoDB.
+
+## 👨‍💻 Author
+
+**Adarsh Singh**
+
+GitHub: [Adarshsingh-23](https://github.com/Adarshsingh-23)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
