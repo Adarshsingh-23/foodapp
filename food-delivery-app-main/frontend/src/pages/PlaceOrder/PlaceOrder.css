@@ -1,0 +1,158 @@
+.place-order {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 100px;
+  margin-top: 50px;
+}
+
+.GoBack {
+  width: max(10vw, 100px);
+  padding: 12px 5px;
+  background-color: var(--dark);
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.place-order-left {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.place-order-left input {
+  margin-bottom: 15px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+  outline-color: var(--primary);
+}
+
+.place-order-left .multi-fields {
+  display: flex;
+  gap: 10px;
+}
+
+.place-order-right {
+  flex: 1;
+  width: 100%;
+}
+
+.place-order .cart-total button {
+  margin: 30px 0;
+}
+
+.order-confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #17201999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.order-confirmation-popup {
+  width: min(100%, 440px);
+  padding: 36px 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 24px 70px #00000030;
+  animation: orderConfirmationIn 0.25s ease-out;
+}
+
+.order-confirmation-check {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #edf6ed;
+  color: #43834a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.order-confirmation-popup h2 {
+  color: var(--dark);
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.order-confirmation-popup p {
+  margin-top: 10px;
+  color: var(--gray);
+  font-size: 14px;
+}
+
+.order-confirmation-popup strong {
+  color: var(--dark);
+}
+
+.order-track-link {
+  display: block;
+  margin-top: 24px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.order-track-link:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.order-confirmation-popup .order-confirmation-close {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes orderConfirmationIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .place-order {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 750px) {
+  .place-order {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

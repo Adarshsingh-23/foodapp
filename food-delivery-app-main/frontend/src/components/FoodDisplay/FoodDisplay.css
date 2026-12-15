@@ -1,0 +1,18 @@
+.food-display {
+  margin-top: 12px;
+  scroll-margin-top: 24px;
+}
+
+.food-display h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 700;
+}
+
+.food-display-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  margin-top: 30px;
+  gap: 24px;
+  row-gap: 32px;
+}

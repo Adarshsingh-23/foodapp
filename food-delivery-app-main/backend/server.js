@@ -1,0 +1,48 @@
+import express from "express";
+import cors from "cors";
+import { connectDB } from "./config/db.js";
+import userRouter from "./routes/userRoute.js";
+import "dotenv/config";
+import mongoose from "mongoose";
+
+// App config
+const app = express();
+const port = process.env.PORT || 4000;
+
+// Middleware
+app.use(express.json());
+app.use(cors({ origin: "http://localhost:5173", credentials: true }));
+
+// API routes
+app.use("/api/user", userRouter);
+
+// Health check
+app.get("/", (req, res) => {
+    const databaseConnected = mongoose.connection.readyState === 1;
+    res.status(databaseConnected ? 200 : 503).json({
+        success: databaseConnected,
+        message: databaseConnected
+            ? "Food Delivery API is running!"
+            : "API is running, but MongoDB is not connected",
+    });
+});
+
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        if (!process.env.JWT_SECRET) {
+            throw new Error("JWT_SECRET is missing");
+        }
+
+        app.listen(port, () => {
+            console.log(`🚀 Server started on http://localhost:${port}`);
+        });
+    } catch (error) {
+        console.error(`❌ Unable to start server: ${error.message}`);
+        console.error("Add backend/.env using backend/.env.example");
+        process.exit(1);
+    }
+};
+
+startServer();
