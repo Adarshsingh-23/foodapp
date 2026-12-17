@@ -7,12 +7,17 @@ import AppDownload from "../../components/AppDownload.jsx/AppDownload";
 
 const Home = () => {
   const [category, setCategory] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
 
   return (
     <div>
       <Header />
       <ExploreMenu category={category} setCategory={setCategory} />
-      <FoodDisplay category={category} />
+      <FoodDisplay
+        category={category}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
       <AppDownload />
     </div>
   );

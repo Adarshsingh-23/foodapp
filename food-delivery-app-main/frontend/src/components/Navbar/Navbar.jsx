@@ -48,11 +48,17 @@ const Navbar = ({ setShowLogin }) => {
         <button
           type="button"
           className="navbar-search"
-          aria-label="Explore the menu"
+          aria-label="Search dishes"
           onClick={() =>
-            document
-              .getElementById("explore-menu")
-              ?.scrollIntoView({ behavior: "smooth" })
+            {
+              document
+                .getElementById("food-display")
+                ?.scrollIntoView({ behavior: "smooth" });
+              window.setTimeout(
+                () => document.getElementById("food-search")?.focus(),
+                300
+              );
+            }
           }
         >
           <img src={assets.search_icon} alt="" />
