@@ -1,25 +1,84 @@
 .app-download {
-  margin: 100px auto 20px;
-  font-size: max(3vw, 20px);
-  text-align: center;
-  font-weight: 500;
-  color: var(--dark);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  overflow: hidden;
+  margin: 100px auto 24px;
+  padding: clamp(32px, 6vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 86% 12%, #ffffff12 0, transparent 38%),
+    #243128;
+  color: #fff;
+}
+
+.app-download-copy {
+  max-width: 550px;
+}
+
+.app-download-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #f2ad91;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.app-download-copy h2 {
+  max-width: 500px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.12;
+}
+
+.app-download-copy p {
+  max-width: 430px;
+  margin-top: 14px;
+  color: #e0e5df;
+  font-size: 15px;
+  line-height: 1.7;
 }
 
 .app-download-platforms {
   display: flex;
-  justify-content: center;
-  gap: max(2vw, 10px);
-  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.app-download-badge {
+  display: inline-flex;
+  border-radius: 9px;
+  box-shadow: 0 5px 16px #00000020;
 }
 
 .app-download-platforms img {
-  width: max(30vw, 120px);
-  max-width: 180px;
-  transition: 0.5s;
-  cursor: pointer;
+  display: block;
+  width: 176px;
+  max-width: 100%;
+  height: auto;
 }
 
-.app-download-platforms img:hover {
-  transform: scale(1.1);
+@media (max-width: 760px) {
+  .app-download {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 26px;
+    margin-top: 72px;
+    border-radius: 22px;
+  }
+
+  .app-download-platforms {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-download-platforms {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

@@ -3,16 +3,24 @@ import { assets } from "../../assets/assets";
 
 const AppDownload = () => {
   return (
-    <div className="app-download" id="app-download">
-      <p>
-        Take your favourites with you. <br />
-        Get the Tomato app.
-      </p>
-      <div className="app-download-platforms">
-        <img src={assets.play_store} alt="play_store" />
-        <img src={assets.app_store} alt="app_store" />
+    <section className="app-download" id="app-download">
+      <div className="app-download-copy">
+        <span className="app-download-eyebrow">GOOD FOOD, ON THE GO</span>
+        <h2>Your favourites, a tap away.</h2>
+        <p>
+          Order the dishes you love and enjoy a smoother way to get them
+          delivered.
+        </p>
       </div>
-    </div>
+      <div className="app-download-platforms" aria-label="Download the Tomato app">
+        <div className="app-download-badge">
+          <img src={assets.play_store} alt="Get it on Google Play" />
+        </div>
+        <div className="app-download-badge">
+          <img src={assets.app_store} alt="Download on the App Store" />
+        </div>
+      </div>
+    </section>
   );
 };
 
