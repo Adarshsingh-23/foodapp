@@ -2,24 +2,31 @@
   position: fixed;
   z-index: 100;
   inset: 0;
-  height: 100%;
-  width: 100%;
-  background-color: #00000090;
+  min-height: 100%;
+  padding: 24px 16px;
+  background: #19231dcc;
+  backdrop-filter: blur(6px);
   display: grid;
+  overflow-y: auto;
 }
 
 .login-popup-container {
   place-self: center;
-  width: max(23vw, 330px);
-  color: #808080;
-  background-color: #fff;
+  width: min(100%, 430px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  color: var(--gray);
+  background: #fff;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 24px 30px;
-  border-radius: 8px;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid #ffffffa8;
+  border-top: 4px solid var(--primary);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px #10181040;
   font-size: 14px;
-  animation: FadeIn 0.5s;
+  animation: FadeIn 0.35s ease-out;
 }
 
 .login-popup-title {
@@ -29,61 +36,119 @@
   color: var(--dark);
 }
 
+.login-popup-title h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
 .login-popup-title img {
-  width: 16px;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.login-popup-title img:hover {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.login-popup-subtitle {
+  margin-top: -14px;
+  color: var(--gray);
+  line-height: 1.5;
 }
 
 .login-popup-inputs {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .login-popup-inputs input {
+  width: 100%;
+  min-height: 50px;
   outline: none;
-  border: 1px solid #c9c9c9;
-  padding: 10px;
-  border-radius: 4px;
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  border-radius: 10px;
+  background: #fcfcfa;
+  color: var(--dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.login-popup-inputs input::placeholder {
+  color: #969b95;
+}
+
+.login-popup-inputs input:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px #ef6a471c;
 }
 
 .login-popup-container button {
+  min-height: 50px;
   border: none;
-  padding: 10px;
-  border-radius: 4px;
+  padding: 12px 18px;
+  border-radius: 10px;
   color: #fff;
-  background-color: var(--primary);
+  background: var(--primary);
   font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-popup-container button:not(:disabled):hover {
+  background: var(--primary-dark);
+  box-shadow: 0 8px 18px #ef6a4733;
+  transform: translateY(-1px);
 }
 
 .login-popup-condition {
   display: flex;
-  align-items: center;
-  align-items: start;
-  gap: 8px;
-  margin-top: -15px;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: -4px;
+  line-height: 1.45;
 }
 
 .login-popup-condition input {
-  margin-top: 5px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+.login-popup-container > p:not(.login-popup-subtitle):not(.login-popup-error) {
+  line-height: 1.5;
+  text-align: center;
 }
 
 .login-popup p span {
-  color: var(--primary);
-  font-weight: 600;
+  color: var(--primary-dark);
+  font-weight: 700;
   cursor: pointer;
   padding-left: 4px;
 }
 
+.login-popup p span:hover {
+  text-decoration: underline;
+}
+
 .login-popup-error {
-  color: #e74c3c;
-  background-color: #fdecea;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-  padding: 8px 12px;
+  color: #b83b2f;
+  background-color: #fff2ef;
+  border: 1px solid #f4c9c2;
+  border-radius: 10px;
+  padding: 10px 12px;
   font-size: 13px;
-  margin-top: -10px;
+  line-height: 1.45;
+  margin-top: -4px;
 }
 
 .login-popup-container button:disabled {
@@ -91,7 +156,24 @@
   cursor: not-allowed;
 }
 
+@media (max-width: 480px) {
+  .login-popup-container {
+    padding: 26px 22px;
+    border-radius: 16px;
+  }
+
+  .login-popup-title h2 {
+    font-size: 27px;
+  }
+}
+
 @keyframes FadeIn {
-  from { opacity: 0; transform: translateY(-20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

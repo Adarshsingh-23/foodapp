@@ -62,6 +62,12 @@ const LoginPopup = ({ setShowLogin }) => {
           />
         </div>
 
+        <p className="login-popup-subtitle">
+          {currentState === "Sign up"
+            ? "Create an account to enjoy your favorite meals."
+            : "Welcome back. Log in to continue."}
+        </p>
+
         <div className="login-popup-inputs">
           {currentState !== "Login" && (
             <input
