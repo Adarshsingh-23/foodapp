@@ -103,6 +103,13 @@ const LoginPopup = ({ setShowLogin }) => {
           </div>
         )}
 
+        {currentState === "Sign up" && (
+          <p>
+            Already have an account?{" "}
+            <span onClick={() => switchState("Login")}>Login here</span>
+          </p>
+        )}
+
         <button type="submit" disabled={loading}>
           {loading
             ? "Please wait..."
@@ -111,15 +118,10 @@ const LoginPopup = ({ setShowLogin }) => {
               : "Login"}
         </button>
 
-        {currentState === "Login" ? (
+        {currentState === "Login" && (
           <p>
             Create a new account?{" "}
             <span onClick={() => switchState("Sign up")}>Click here</span>
-          </p>
-        ) : (
-          <p>
-            Already have an account?{" "}
-            <span onClick={() => switchState("Login")}>Login here</span>
           </p>
         )}
       </form>
