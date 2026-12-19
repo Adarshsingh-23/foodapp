@@ -10,8 +10,8 @@ const Footer = () => {
         <div className="footer-content-left">
           <img src={assets.logo} alt="logo" />
           <p>
-            Thoughtfully made meals from kitchens you love, delivered with care
-            to your doorstep.
+            Local favourites and comforting classics, delivered fresh from the
+            kitchens you love.
           </p>
           <div className="footer-social-icons">
             <a href="https://www.facebook.com">
@@ -26,25 +26,25 @@ const Footer = () => {
           </div>
         </div>
         <div className="footer-content-center">
-          <h2>COMPANY</h2>
+          <h2>EXPLORE</h2>
           <ul>
             <li onClick={() => navigate("/")}>Home</li>
-            <li>About Us</li>
-            <li>Delivery</li>
-            <li>Privacy Policy</li>
+            <li onClick={() => navigate("/")}>Browse menu</li>
+            <li onClick={() => navigate("/track-order")}>Track order</li>
+            <li onClick={() => navigate("/cart")}>Your basket</li>
           </ul>
         </div>
         <div className="footer-content-right">
           <h2>GET IN TOUCH</h2>
           <ul>
-            <li>+1-123-456-7890</li>
-            <li>contact@tomato.com</li>
+            <li>+91 98765 43210</li>
+            <li>hello@tomato.food</li>
           </ul>
         </div>
       </div>
       <hr />
       <p className="footer-copyright">
-        © {new Date().getFullYear()} Tomato. Made for hungry moments.
+        © {new Date().getFullYear()} Tomato. Serving happy meals.
       </p>
     </footer>
   );

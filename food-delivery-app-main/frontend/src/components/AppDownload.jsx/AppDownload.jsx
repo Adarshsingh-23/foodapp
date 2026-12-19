@@ -6,10 +6,10 @@ const AppDownload = () => {
     <section className="app-download" id="app-download">
       <div className="app-download-copy">
         <span className="app-download-eyebrow">GOOD FOOD, ON THE GO</span>
-        <h2>Your favourites, a tap away.</h2>
+        <h2>Keep your favourites close.</h2>
         <p>
-          Order the dishes you love and enjoy a smoother way to get them
-          delivered.
+          Browse nearby restaurants, reorder in seconds, and follow every
+          delivery from the app.
         </p>
       </div>
       <div className="app-download-platforms" aria-label="Download the Tomato app">

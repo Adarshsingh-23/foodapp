@@ -32,7 +32,7 @@ const Cart = () => {
         <br />
         <hr />
         {totalQuantity === 0 ? (
-          <p className="NoItems">No Items in cart</p>
+          <p className="NoItems">Your basket is empty. Pick something delicious.</p>
         ) : (
           food_list.map((item, index) => {
             if (cartItems[item._id] > 0) {
@@ -74,7 +74,7 @@ const Cart = () => {
             </div>
             <hr />
             <div className="cart-total-details">
-              <p>Delivery Free</p>
+              <p>Delivery fee</p>
               <p>₹{getTotalCartAmount() === 0 ? 0 : deliveryFee}</p>
             </div>
             <hr />

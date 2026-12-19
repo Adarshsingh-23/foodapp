@@ -16,7 +16,7 @@ const FoodDisplay = ({ category, searchTerm, setSearchTerm }) => {
   return (
     <div className="food-display" id="food-display">
       <div className="food-display-heading">
-        <h2>Top Dishes Near You</h2>
+        <h2>{category === "All" ? "Popular near you" : category}</h2>
         <label className="food-search">
           <span className="food-search-icon" aria-hidden="true">
             &#9906;

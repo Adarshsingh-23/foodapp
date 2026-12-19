@@ -58,7 +58,7 @@ header {
 .header-contents button {
   border: none;
   border-radius: 50px;
-  color: var(--gray);
+  color: var(--dark);
   font-weight: 700;
   font-size: 14px;
   padding: 14px 24px;

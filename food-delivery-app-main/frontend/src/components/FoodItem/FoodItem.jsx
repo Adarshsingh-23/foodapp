@@ -11,25 +11,31 @@ const FoodItem = ({ id, name, price, description, image }) => {
       <div className="food-item-img-container">
         <img src={image} alt={name} className="food-item-img" />
         {!cartItems[id] ? (
-          <img
-            src={assets.add_icon_white}
-            alt="add_icon_white"
+          <button
+            type="button"
             className="add"
             onClick={() => addToCart(id)}
-          />
+            aria-label={`Add ${name} to cart`}
+          >
+            <span aria-hidden="true">+</span>
+          </button>
         ) : (
           <div className="food-item-counter">
-            <img
-              src={assets.remove_icon_red}
-              alt="remove_icon_red"
+            <button
+              type="button"
+              aria-label={`Remove one ${name}`}
               onClick={() => removeFromCart(id)}
-            />
+            >
+              <span aria-hidden="true">-</span>
+            </button>
             <p>{cartItems[id]}</p>
-            <img
-              src={assets.add_icon_green}
-              alt="add_icon_green"
+            <button
+              type="button"
+              aria-label={`Add another ${name}`}
               onClick={() => addToCart(id)}
-            />
+            >
+              <span aria-hidden="true">+</span>
+            </button>
           </div>
         )}
       </div>

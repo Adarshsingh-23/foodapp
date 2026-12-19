@@ -85,7 +85,7 @@ export const menu_list = [
         menu_image: food_5
     },
     {
-        menu_name: "Deserts",
+        menu_name: "Desserts",
         menu_image: food_9
     },
     {
@@ -173,28 +173,28 @@ export const food_list = [
         image: food_9,
         price: 599,
         description: "A classic swirl of creamy ice cream with colorful ripples of sweet fruit sauce. Every scoop is a joyful burst of flavor and cool, velvety smoothness.",
-        category: "Deserts"
+        category: "Desserts"
     }, {
         _id: "10",
         name: "Fruit Ice Cream",
         image: food_10,
         price: 919,
         description: "Loaded with chunks of real, fresh fruit blended into a rich, creamy base. A refreshing and naturally sweet treat that is both indulgent and fruity.",
-        category: "Deserts"
+        category: "Desserts"
     }, {
         _id: "11",
         name: "Jar Ice Cream",
         image: food_11,
         price: 419,
         description: "Layers of creamy ice cream and crunchy toppings served in a charming jar. A fun and generous dessert that is as delightful to look at as it is to eat.",
-        category: "Deserts"
+        category: "Desserts"
     }, {
         _id: "12",
         name: "Vanilla Ice Cream",
         image: food_12,
         price: 499,
         description: "A timeless classic made with pure vanilla and the creamiest, richest milk. Smooth, simple, and utterly satisfying — the perfect dessert for every occasion.",
-        category: "Deserts"
+        category: "Desserts"
     },
     {
         _id: "13",
