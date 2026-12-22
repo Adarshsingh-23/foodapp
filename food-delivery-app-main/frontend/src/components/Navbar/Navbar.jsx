@@ -8,37 +8,61 @@ const Navbar = ({ setShowLogin }) => {
   const { getTotalQuantity, user, logoutUser } = useContext(StoreContext);
   const totalQuantity = getTotalQuantity();
   const [menu, setMenu] = useState("home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div className="navbar">
-      <Link to="/">
+      <Link to="/" className="navbar-logo-link" onClick={() => setMobileMenuOpen(false)}>
         <img src={assets.logo} alt="logo" className="logo" />
       </Link>
-      <ul className="navbar-menu">
+      <button
+        type="button"
+        className={`navbar-menu-toggle ${mobileMenuOpen ? "open" : ""}`}
+        aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileMenuOpen}
+        onClick={() => setMobileMenuOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <ul className={`navbar-menu ${mobileMenuOpen ? "open" : ""}`}>
         <Link
           to="/"
-          onClick={() => setMenu("home")}
+          onClick={() => {
+            setMenu("home");
+            setMobileMenuOpen(false);
+          }}
           className={menu === "home" ? "active" : ""}
         >
           Home
         </Link>
         <a
           href="#explore-menu"
-          onClick={() => setMenu("menu")}
+          onClick={() => {
+            setMenu("menu");
+            setMobileMenuOpen(false);
+          }}
           className={menu === "menu" ? "active" : ""}
         >
           Menu
         </a>
         <a
           href="#app-download"
-          onClick={() => setMenu("mobile-app")}
+          onClick={() => {
+            setMenu("mobile-app");
+            setMobileMenuOpen(false);
+          }}
           className={menu === "mobile-app" ? "active" : ""}
         >
           Mobile App
         </a>
         <a
           href="#footer"
-          onClick={() => setMenu("contact-us")}
+          onClick={() => {
+            setMenu("contact-us");
+            setMobileMenuOpen(false);
+          }}
           className={menu === "contact-us" ? "active" : ""}
         >
           Contact Us

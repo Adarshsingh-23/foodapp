@@ -29,6 +29,30 @@
   overflow-x: auto;
 }
 
+.explore-menu-list-item {
+  flex: 0 0 auto;
+  min-width: 116px;
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  border: 0;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #2431280b;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.explore-menu-list-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #24312814;
+}
+
+.explore-menu-list-item.selected {
+  border: 1px solid #ef6a4740;
+  background: #fff1ec;
+  box-shadow: 0 8px 24px #ef6a4718;
+}
+
 .explore-menu-list::-webkit-scrollbar {
   display: none;
 }
@@ -36,23 +60,54 @@
 .explore-menu-list-item img {
   width: 92px;
   height: 92px;
+  display: block;
+  margin: 0 auto;
   object-fit: cover;
-  cursor: pointer;
   border-radius: 50%;
   transition: 0.25s ease;
   box-shadow: 0 8px 24px #24312812;
 }
 
-.explore-menu-list-item img:hover {
-  transform: translateY(-4px);
+.explore-menu-list-item.selected img {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--primary);
 }
 
 .explore-menu-list-item p {
   margin-top: 12px;
-  color: var(--gray);
+  color: var(--dark);
   font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
+  white-space: nowrap;
+}
+
+.explore-menu-list-item.selected p {
+  color: var(--primary-dark);
+}
+
+.explore-menu-all {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+}
+
+.explore-menu-all span {
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed #d9d9cf;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--primary);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.explore-menu-all.selected span {
+  border: 2px solid var(--primary);
+  background: #fff;
 }
 
 .explore-menu hr {
@@ -62,15 +117,34 @@
   border: none;
 }
 
-.explore-menu-list-item .active {
-  border: 3px solid var(--primary);
-  padding: 2px;
-  box-shadow: 0 8px 24px #ef6a4728;
-}
-
 @media (max-width: 1050px) {
   .explore-menu-text {
     max-width: 100%;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-menu-list {
+    gap: 12px;
+    margin-left: -4px;
+    margin-right: -4px;
+    padding-bottom: 12px;
+  }
+
+  .explore-menu-list-item {
+    min-width: 104px;
+    padding: 9px 10px 11px;
+    border-radius: 16px;
+  }
+
+  .explore-menu-list-item img,
+  .explore-menu-all span {
+    width: 76px;
+    height: 76px;
+  }
+
+  .explore-menu-list-item p {
     font-size: 14px;
   }
 }

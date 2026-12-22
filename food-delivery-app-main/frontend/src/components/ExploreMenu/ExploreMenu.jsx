@@ -10,24 +10,38 @@ const ExploreMenu = ({ category, setCategory }) => {
         kind of craving.
       </p>
       <div className="explore-menu-list">
-        {menu_list.map((item, index) => {
+        <button
+          type="button"
+          className={`explore-menu-list-item explore-menu-all ${
+            category === "All" ? "selected" : ""
+          }`}
+          onClick={() => setCategory("All")}
+          aria-pressed={category === "All"}
+        >
+          <span>All</span>
+          <p>All dishes</p>
+        </button>
+        {menu_list.map((item) => {
           return (
-            <div
-              key={index}
-              className="explore-menu-list-item"
+            <button
+              key={item.menu_name}
+              type="button"
+              className={`explore-menu-list-item ${
+                category === item.menu_name ? "selected" : ""
+              }`}
               onClick={() =>
                 setCategory((prev) =>
                   prev === item.menu_name ? "All" : item.menu_name
                 )
               }
+              aria-pressed={category === item.menu_name}
             >
               <img
                 src={item.menu_image}
-                className={category === item.menu_name ? "active" : ""}
-                alt="menu_image"
+                alt=""
               />
               <p>{item.menu_name}</p>
-            </div>
+            </button>
           );
         })}
       </div>
