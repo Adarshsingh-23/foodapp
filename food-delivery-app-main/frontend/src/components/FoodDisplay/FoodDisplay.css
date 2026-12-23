@@ -56,16 +56,28 @@
 
 .food-display-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 30px;
-  gap: 24px;
-  row-gap: 32px;
+  gap: 20px;
+  row-gap: 24px;
 }
 
 .food-search-empty {
   grid-column: 1 / -1;
   padding: 32px 0;
   color: var(--gray);
+}
+
+@media (max-width: 1050px) {
+  .food-display-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .food-display-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 650px) {
