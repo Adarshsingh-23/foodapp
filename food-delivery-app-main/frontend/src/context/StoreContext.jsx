@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { food_list } from "../assets/assets";
+import { food_list as defaultFoodList } from "../assets/assets";
 import axios from "axios";
 
 export const StoreContext = createContext(null);
@@ -7,6 +7,7 @@ export const StoreContext = createContext(null);
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 const StoreContextProvider = (props) => {
+  const [food_list, setFoodList] = useState(defaultFoodList);
   const [cartItems, setCartItems] = useState({});
   const [token, setToken] = useState("");
   const [user, setUser] = useState(null); // { name, email }
@@ -44,10 +45,23 @@ const StoreContextProvider = (props) => {
     for (const item in cartItems) {
       if (cartItems[item] > 0) {
         let itemInfo = food_list.find((product) => product._id === item);
-        totalAmount += itemInfo.price * cartItems[item];
+        if (itemInfo) {
+          totalAmount += itemInfo.price * cartItems[item];
+        }
       }
     }
     return totalAmount;
+  };
+
+  const refreshFoodList = async () => {
+    try {
+      const { data } = await axios.get(`${API_URL}/api/food/list`);
+      if (data.success && Array.isArray(data.data) && data.data.length > 0) {
+        setFoodList(data.data);
+      }
+    } catch (error) {
+      console.error("Unable to load food menu:", error);
+    }
   };
 
   // ─── Auth ────────────────────────────────────────────────────────────────────
@@ -122,6 +136,8 @@ const StoreContextProvider = (props) => {
 
   // Restore session from localStorage on first load
   useEffect(() => {
+    refreshFoodList();
+
     const savedToken = localStorage.getItem("fd_token");
     const savedUser = localStorage.getItem("fd_user");
     if (savedToken && savedUser) {
@@ -133,6 +149,7 @@ const StoreContextProvider = (props) => {
   // ─── Context Value ────────────────────────────────────────────────────────────
   const contextValue = {
     food_list,
+    refreshFoodList,
     cartItems,
     setCartItems,
     addToCart,

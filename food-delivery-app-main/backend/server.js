@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
 import userRouter from "./routes/userRoute.js";
+import foodRouter from "./routes/foodRoute.js";
+import orderRouter from "./routes/orderRoute.js";
+import adminRouter from "./routes/adminRoute.js";
 import "dotenv/config";
 import mongoose from "mongoose";
 
@@ -15,6 +18,9 @@ app.use(cors({ origin: "http://localhost:5173", credentials: true }));
 
 // API routes
 app.use("/api/user", userRouter);
+app.use("/api/food", foodRouter);
+app.use("/api/order", orderRouter);
+app.use("/api/admin", adminRouter);
 
 // Health check
 app.get("/", (req, res) => {
