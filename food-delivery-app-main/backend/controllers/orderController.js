@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import validator from "validator";
 import Food from "../models/Food.js";
 import Order, { orderStatuses } from "../models/Order.js";
@@ -5,7 +6,7 @@ import Order, { orderStatuses } from "../models/Order.js";
 const deliveryFee = 99;
 
 const placeOrder = async (req, res) => {
-    const { customer, items } = req.body;
+    const { customer, items } = req.body || {};
     const requiredCustomerFields = [
         "firstName", "lastName", "email", "phone", "street",
         "city", "state", "zipCode", "country",
@@ -17,7 +18,13 @@ const placeOrder = async (req, res) => {
         !validator.isEmail(String(customer.email || "")) ||
         !Array.isArray(items) ||
         items.length === 0 ||
-        items.some((item) => !item.foodId || !Number.isInteger(item.quantity) || item.quantity < 1)
+        items.some(
+            (item) =>
+                !item ||
+                !item.foodId ||
+                !Number.isInteger(item.quantity) ||
+                item.quantity < 1
+        )
     ) {
         return res.status(400).json({ success: false, message: "Enter valid delivery and order details" });
     }
@@ -41,7 +48,7 @@ const placeOrder = async (req, res) => {
             };
         });
         const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const orderId = `FD-${Date.now().toString().slice(-8)}-${Math.floor(Math.random() * 900 + 100)}`;
+        const orderId = `FD-${randomUUID().toUpperCase()}`;
         const order = await Order.create({
             orderId,
             customer,
@@ -84,7 +91,7 @@ const listOrders = async (req, res) => {
 };
 
 const updateOrderStatus = async (req, res) => {
-    const { status } = req.body;
+    const { status } = req.body || {};
     if (!orderStatuses.includes(status)) {
         return res.status(400).json({ success: false, message: "Invalid order status" });
     }

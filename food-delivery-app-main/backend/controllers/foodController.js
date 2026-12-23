@@ -1,6 +1,24 @@
 import { randomUUID } from "crypto";
 import Food from "../models/Food.js";
 
+const isValidFood = (food) => {
+    if (!food || typeof food !== "object") {
+        return false;
+    }
+
+    const { name, description, price, image, category } = food;
+    return (
+        [name, description, image, category].every(
+            (value) => typeof value === "string" && value.trim()
+        ) &&
+        price !== "" &&
+        price !== null &&
+        price !== undefined &&
+        Number.isFinite(Number(price)) &&
+        Number(price) >= 0
+    );
+};
+
 const listFoods = async (req, res) => {
     try {
         const foods = await Food.find().sort({ createdAt: 1 });
@@ -12,9 +30,9 @@ const listFoods = async (req, res) => {
 };
 
 const createFood = async (req, res) => {
-    const { name, description, price, image, category } = req.body;
-    if (!name?.trim() || !description?.trim() || !image?.trim() || !category?.trim() ||
-        !Number.isFinite(Number(price)) || Number(price) < 0) {
+    const body = req.body || {};
+    const { name, description, price, image, category } = body;
+    if (!isValidFood(body)) {
         return res.status(400).json({ success: false, message: "Enter valid food details" });
     }
 
@@ -35,7 +53,12 @@ const createFood = async (req, res) => {
 };
 
 const importFoods = async (req, res) => {
-    if (!Array.isArray(req.body.foods) || req.body.foods.length === 0) {
+    const body = req.body || {};
+    if (
+        !Array.isArray(body.foods) ||
+        body.foods.length === 0 ||
+        body.foods.some((food) => !isValidFood(food) || !food._id)
+    ) {
         return res.status(400).json({ success: false, message: "A non-empty food list is required" });
     }
 
@@ -44,7 +67,7 @@ const importFoods = async (req, res) => {
             return res.status(409).json({ success: false, message: "Menu is already initialized" });
         }
 
-        const foods = req.body.foods.map((food) => ({
+        const foods = body.foods.map((food) => ({
             _id: String(food._id),
             name: food.name,
             description: food.description,
@@ -61,9 +84,9 @@ const importFoods = async (req, res) => {
 };
 
 const updateFood = async (req, res) => {
-    const { name, description, price, image, category } = req.body;
-    if (!name?.trim() || !description?.trim() || !image?.trim() || !category?.trim() ||
-        !Number.isFinite(Number(price)) || Number(price) < 0) {
+    const body = req.body || {};
+    const { name, description, price, image, category } = body;
+    if (!isValidFood(body)) {
         return res.status(400).json({ success: false, message: "Enter valid food details" });
     }
 

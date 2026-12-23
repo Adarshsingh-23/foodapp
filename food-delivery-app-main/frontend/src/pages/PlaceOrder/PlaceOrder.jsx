@@ -1,44 +1,84 @@
 import { useContext, useState } from "react";
+import axios from "axios";
 import { StoreContext } from "../../context/StoreContext";
 import "./PlaceOrder.css";
 import { deliveryFee } from "../Cart/Cart";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 const PlaceOrder = () => {
-  const { getTotalCartAmount } = useContext(StoreContext);
+  const { cartItems, getTotalCartAmount, setCartItems } =
+    useContext(StoreContext);
   const navigate = useNavigate();
-  const [confirmedOrderId, setConfirmedOrderId] = useState("");
+  const [customer, setCustomer] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    street: "",
+    city: "",
+    state: "",
+    zipCode: "",
+    country: "",
+    phone: "",
+  });
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const confirmOrder = () => {
-    const orderId = `FD-${Date.now().toString().slice(-8)}`;
-    sessionStorage.setItem("fd_last_order_id", orderId);
-    setConfirmedOrderId(orderId);
+  const updateCustomer = (field) => (event) => {
+    setCustomer((current) => ({ ...current, [field]: event.target.value }));
+  };
+
+  const confirmOrder = async (event) => {
+    event.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      const items = Object.entries(cartItems)
+        .filter(([, quantity]) => quantity > 0)
+        .map(([foodId, quantity]) => ({ foodId, quantity }));
+      const { data } = await axios.post(`${API_URL}/api/order/place`, {
+        customer,
+        items,
+      });
+      sessionStorage.setItem("fd_last_order_id", data.data.orderId);
+      setCartItems({});
+      navigate("/track-order", { state: { orderId: data.data.orderId } });
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+          "Unable to place your order. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <>
-      <button className="GoBack" onClick={() => navigate("/cart")}>
+      <button className="GoBack" type="button" onClick={() => navigate("/cart")}>
         ⬅️Go Back to Cart Page
       </button>
 
-      <form className="place-order">
+      <form className="place-order" onSubmit={confirmOrder}>
         <div className="place-order-left">
           <h2 className="title">Delivery Information</h2>
           <div className="multi-fields">
-            <input type="text" placeholder="First Name" />
-            <input type="text" placeholder="Last Name" />
+            <input type="text" placeholder="First Name" autoComplete="given-name" value={customer.firstName} onChange={updateCustomer("firstName")} required />
+            <input type="text" placeholder="Last Name" autoComplete="family-name" value={customer.lastName} onChange={updateCustomer("lastName")} required />
           </div>
-          <input type="email" placeholder="Email Address" />
-          <input type="text" placeholder="Street" />
+          <input type="email" placeholder="Email Address" autoComplete="email" value={customer.email} onChange={updateCustomer("email")} required />
+          <input type="text" placeholder="Street" autoComplete="street-address" value={customer.street} onChange={updateCustomer("street")} required />
           <div className="multi-fields">
-            <input type="text" placeholder="City" />
-            <input type="text" placeholder="State" />
+            <input type="text" placeholder="City" autoComplete="address-level2" value={customer.city} onChange={updateCustomer("city")} required />
+            <input type="text" placeholder="State" autoComplete="address-level1" value={customer.state} onChange={updateCustomer("state")} required />
           </div>
           <div className="multi-fields">
-            <input type="number" placeholder="Zip Code" />
-            <input type="text" placeholder="Country" />
+            <input type="text" placeholder="Zip Code" autoComplete="postal-code" value={customer.zipCode} onChange={updateCustomer("zipCode")} required />
+            <input type="text" placeholder="Country" autoComplete="country-name" value={customer.country} onChange={updateCustomer("country")} required />
           </div>
-          <input type="number" placeholder="Phone" />
+          <input type="tel" placeholder="Phone" autoComplete="tel" value={customer.phone} onChange={updateCustomer("phone")} required />
+          {error && <p className="place-order-error" role="alert">{error}</p>}
         </div>
 
         <div className="place-order-right">
@@ -66,49 +106,14 @@ const PlaceOrder = () => {
               </div>
             </div>
             <button
-              type="button"
-              disabled={getTotalCartAmount() === 0}
-              onClick={confirmOrder}
+              type="submit"
+              disabled={getTotalCartAmount() === 0 || submitting}
             >
-              PROCEED TO Payment
+              {submitting ? "PLACING ORDER…" : "PLACE ORDER"}
             </button>
           </div>
         </div>
       </form>
-      {confirmedOrderId && (
-        <div className="order-confirmation-overlay">
-          <div
-            className="order-confirmation-popup"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="order-confirmation-title"
-          >
-            <div className="order-confirmation-check" aria-hidden="true">
-              &#10003;
-            </div>
-            <h2 id="order-confirmation-title">
-              Thank you! Your order is confirmed.
-            </h2>
-            <p>
-              Your order number is <strong>{confirmedOrderId}</strong>
-            </p>
-            <Link
-              className="order-track-link"
-              to="/track-order"
-              state={{ orderId: confirmedOrderId }}
-            >
-              Track your order
-            </Link>
-            <button
-              className="order-confirmation-close"
-              type="button"
-              onClick={() => setConfirmedOrderId("")}
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 };

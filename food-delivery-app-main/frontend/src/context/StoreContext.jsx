@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useState } from "react";
 import { food_list as defaultFoodList } from "../assets/assets";
 import axios from "axios";
 
@@ -53,7 +53,7 @@ const StoreContextProvider = (props) => {
     return totalAmount;
   };
 
-  const refreshFoodList = async () => {
+  const refreshFoodList = useCallback(async () => {
     try {
       const { data } = await axios.get(`${API_URL}/api/food/list`);
       if (data.success && Array.isArray(data.data) && data.data.length > 0) {
@@ -62,7 +62,7 @@ const StoreContextProvider = (props) => {
     } catch (error) {
       console.error("Unable to load food menu:", error);
     }
-  };
+  }, []);
 
   // ─── Auth ────────────────────────────────────────────────────────────────────
 
@@ -144,7 +144,7 @@ const StoreContextProvider = (props) => {
       setToken(savedToken);
       setUser(JSON.parse(savedUser));
     }
-  }, []);
+  }, [refreshFoodList]);
 
   // ─── Context Value ────────────────────────────────────────────────────────────
   const contextValue = {

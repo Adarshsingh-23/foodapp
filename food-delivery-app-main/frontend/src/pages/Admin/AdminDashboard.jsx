@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { food_list as defaultFoodList } from "../../assets/assets";
@@ -37,9 +37,12 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  const authHeaders = { headers: { Authorization: `Bearer ${token}` } };
+  const authHeaders = useMemo(
+    () => ({ headers: { Authorization: `Bearer ${token}` } }),
+    [token]
+  );
 
-  const loadDashboard = async () => {
+  const loadDashboard = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -73,13 +76,13 @@ const AdminDashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [authHeaders, refreshFoodList]);
 
   useEffect(() => {
     if (token) {
       loadDashboard();
     }
-  }, [token]);
+  }, [loadDashboard, token]);
 
   const handleLogin = async (event) => {
     event.preventDefault();

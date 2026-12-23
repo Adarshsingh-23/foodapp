@@ -109,3 +109,8 @@
   font-size: 13px;
   line-height: 1.6;
 }
+
+.track-order-error {
+  background: #fff3f1;
+  color: #a63b2c;
+}
