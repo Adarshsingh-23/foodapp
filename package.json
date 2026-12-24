@@ -1,0 +1,7 @@
+{
+  "name": "food-delivery-app-main",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix ./food-delivery-app-main/frontend run dev"
+  }
+}

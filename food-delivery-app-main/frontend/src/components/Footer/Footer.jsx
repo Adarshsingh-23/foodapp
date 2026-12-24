@@ -11,7 +11,8 @@ const Footer = () => {
           <img src={assets.logo} alt="logo" />
           <p>
             Local favourites and comforting classics, delivered fresh from the
-            kitchens you love.
+            kitchens you love. <em>“Good food makes any doorstep feel like
+            home.”</em>
           </p>
           <div className="footer-social-icons">
             <a href="https://www.facebook.com">
