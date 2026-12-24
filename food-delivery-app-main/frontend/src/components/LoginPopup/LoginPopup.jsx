@@ -49,88 +49,114 @@ const LoginPopup = ({ setShowLogin }) => {
 
   return (
     <div className="login-popup">
-      <form className="login-popup-container" onSubmit={handleSubmit}>
-        <div className="login-popup-title">
-          <h2>{currentState}</h2>
+      <div className="login-popup-layout">
+        <aside className="login-popup-visual">
           <img
-            src={assets.cross_icon}
-            alt="close"
-            onClick={() => {
-              setAuthError("");
-              setShowLogin(false);
-            }}
+            className="login-popup-visual-image"
+            src={assets.header_img}
+            alt="A freshly prepared meal"
           />
-        </div>
+          <div className="login-popup-visual-copy">
+            <span className="login-popup-brand">Tomato</span>
+            <p className="login-popup-eyebrow">GOOD FOOD, GOOD MOOD</p>
+            <h1>A little joy, delivered.</h1>
+            <p>
+              Make yourself at home. Your next favorite meal is just around the
+              corner.
+            </p>
+          </div>
+        </aside>
 
-        <p className="login-popup-subtitle">
-          {currentState === "Sign up"
-            ? "Create an account to enjoy your favorite meals."
-            : "Welcome back. Log in to continue."}
-        </p>
+        <form className="login-popup-container" onSubmit={handleSubmit}>
+          <div className="login-popup-title">
+            <div>
+              <p className="login-popup-eyebrow">WELCOME TO TOMATO</p>
+              <h2>{currentState}</h2>
+            </div>
+            <button
+              className="login-popup-close"
+              type="button"
+              aria-label="Close"
+              onClick={() => {
+                setAuthError("");
+                setShowLogin(false);
+              }}
+            >
+              <img src={assets.cross_icon} alt="" />
+            </button>
+          </div>
 
-        <div className="login-popup-inputs">
-          {currentState !== "Login" && (
+          <p className="login-popup-subtitle">
+            {currentState === "Sign up"
+              ? "Create an account to enjoy your favorite meals."
+              : "Welcome back. Log in to continue."}
+          </p>
+
+          <div className="login-popup-inputs">
+            {currentState !== "Login" && (
+              <input
+                type="text"
+                name="name"
+                placeholder="Your name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                minLength={2}
+              />
+            )}
             <input
-              type="text"
-              name="name"
-              placeholder="Your name"
-              value={formData.name}
+              type="email"
+              name="email"
+              placeholder="Your email"
+              value={formData.email}
               onChange={handleChange}
               required
-              minLength={2}
             />
-          )}
-          <input
-            type="email"
-            name="email"
-            placeholder="Your email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password (min 6 chars)"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            minLength={6}
-          />
-        </div>
-
-        {/* Error message */}
-        {authError && <p className="login-popup-error">{authError}</p>}
-
-        {currentState === "Sign up" && (
-          <div className="login-popup-condition">
-            <input type="checkbox" required />
-            <p>By continuing, I agree to the terms of use &amp; privacy policy</p>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password (min 6 chars)"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              minLength={6}
+            />
           </div>
-        )}
 
-        {currentState === "Sign up" && (
-          <p>
-            Already have an account?{" "}
-            <span onClick={() => switchState("Login")}>Login here</span>
-          </p>
-        )}
+          {authError && <p className="login-popup-error">{authError}</p>}
 
-        <button type="submit" disabled={loading}>
-          {loading
-            ? "Please wait..."
-            : currentState === "Sign up"
-              ? "Create Account"
-              : "Login"}
-        </button>
+          {currentState === "Sign up" && (
+            <div className="login-popup-condition">
+              <input type="checkbox" required />
+              <p>
+                By continuing, I agree to the terms of use &amp; privacy policy
+              </p>
+            </div>
+          )}
 
-        {currentState === "Login" && (
-          <p>
-            Create a new account?{" "}
-            <span onClick={() => switchState("Sign up")}>Click here</span>
-          </p>
-        )}
-      </form>
+          {currentState === "Sign up" && (
+            <p>
+              Already have an account?{" "}
+              <span onClick={() => switchState("Login")}>Login here</span>
+            </p>
+          )}
+
+          <button type="submit" disabled={loading}>
+            {loading
+              ? "Please wait..."
+              : currentState === "Sign up"
+                ? "Create Account"
+                : "Login"}
+          </button>
+
+          {currentState === "Login" && (
+            <p>
+              Create a new account?{" "}
+              <span onClick={() => switchState("Sign up")}>Click here</span>
+            </p>
+          )}
+        </form>
+      </div>
     </div>
   );
 };
