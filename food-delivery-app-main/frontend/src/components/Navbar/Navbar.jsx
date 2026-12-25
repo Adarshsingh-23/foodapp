@@ -13,7 +13,8 @@ const Navbar = ({ setShowLogin }) => {
   return (
     <div className="navbar">
       <Link to="/" className="navbar-logo-link" onClick={() => setMobileMenuOpen(false)}>
-        <img src={assets.logo} alt="logo" className="logo" />
+        <span className="navbar-brand-mark" aria-hidden="true">T</span>
+        <span className="navbar-brand-name">Tomato</span>
       </Link>
       <button
         type="button"
