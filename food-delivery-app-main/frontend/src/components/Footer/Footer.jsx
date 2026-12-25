@@ -10,9 +10,9 @@ const Footer = () => {
         <div className="footer-content-left">
           <img src={assets.logo} alt="logo" />
           <p>
-            Local favourites and comforting classics, delivered fresh from the
-            kitchens you love. <em>“Good food makes any doorstep feel like
-            home.”</em>
+            From quick weekday lunches to relaxed weekend dinners, we bring
+            fresh, flavourful meals straight to your door—ready to make every
+            moment a little more delicious.
           </p>
           <div className="footer-social-icons">
             <a href="https://www.facebook.com">
