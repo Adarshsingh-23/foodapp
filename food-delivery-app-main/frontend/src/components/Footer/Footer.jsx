@@ -39,7 +39,7 @@ const Footer = () => {
           <h2>GET IN TOUCH</h2>
           <ul>
             <li>+91 98765 43210</li>
-            <li>hello@tomato.food</li>
+            <li>hello@mato.food</li>
           </ul>
         </div>
       </div>
