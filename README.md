@@ -5,6 +5,8 @@ A full-stack food ordering application with a responsive React storefront and an
 ## Features
 
 - Responsive customer storefront
+- Branded responsive navigation and hero header
+- Delivery and customer-rating highlights in the header
 - Menu categories and food filtering
 - User registration and login
 - Shopping basket and checkout flow
@@ -14,6 +16,12 @@ A full-stack food ordering application with a responsive React storefront and an
 - Update customer order statuses
 - MongoDB persistence
 - JWT-based authentication
+
+## Latest Header Layout
+
+The home-page header includes a full-width food banner, a dark contrast overlay, a clear delivery headline, menu and order-tracking actions, and compact delivery information cards.
+
+On smaller screens, the header switches to a taller stacked composition with bottom-aligned content and simplified mobile actions.
 
 ## Screenshots
 

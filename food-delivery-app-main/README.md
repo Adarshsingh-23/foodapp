@@ -1,18 +1,25 @@
-# Food Delivery App Front-End React JS Project
+# Tomato Food Delivery App
 
-- Smooth Scrolling
-- Smooth animations and effects
-- Change Menu Category
-- Add to cart & Remove from cart
-- View Cart
-- Proceed to payment
-- Website fully responsive
+A full-stack food delivery application with a responsive React storefront and an Express/MongoDB backend.
 
-<img src='./screenshots/5.png'>
-<img src='./screenshots/1.png'>
-<img src='./screenshots/2.png'>
-<img src='./screenshots/3.png'>
-<img src='./screenshots/4.png'>
+## Features
+
+- Responsive navbar and redesigned home-page header
+- Hero actions for browsing the menu and tracking an order
+- Menu categories and food filtering
+- User registration and login
+- Shopping basket and checkout flow
+- Saved order creation and order tracking
+- Admin menu and order management
+- MongoDB persistence with JWT authentication
+
+## Screenshots
+
+![Home page](./screenshots/5.png)
+![Menu and food display](./screenshots/1.png)
+![Cart and order flow](./screenshots/2.png)
+![Order tracking](./screenshots/3.png)
+![Application view](./screenshots/4.png)
 
 ## MongoDB setup
 
