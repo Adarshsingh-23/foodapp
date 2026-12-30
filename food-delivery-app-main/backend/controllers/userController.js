@@ -58,10 +58,12 @@ const registerUser = async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, salt);
 
         // Create new user
+        const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
         const user = new User({
             name: name.trim(),
             email: email.toLowerCase(),
             password: hashedPassword,
+            role: adminEmail && email.toLowerCase() === adminEmail ? "admin" : "customer",
         });
 
         await user.save();

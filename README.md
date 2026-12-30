@@ -108,6 +108,7 @@ MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/food_delivery
 JWT_SECRET=replace-with-a-long-random-secret
 ADMIN_EMAIL=admin@example.com
 PORT=4000
+FRONTEND_URL=http://localhost:5173
 ```
 
 ### 3. Start the backend
@@ -141,6 +142,7 @@ The frontend will run at `http://localhost:5173`.
 | `JWT_SECRET` | Secret used to sign authentication tokens |
 | `ADMIN_EMAIL` | Email address authorized for the admin role |
 | `PORT` | Backend server port. Defaults to `4000` |
+| `FRONTEND_URL` | Allowed frontend origin. Defaults to `http://localhost:5173` |
 
 ### Frontend
 
@@ -172,16 +174,7 @@ Admin routes require a valid JWT for a user with the `admin` role.
 1. Start MongoDB, the backend, and the frontend.
 2. Open `http://localhost:5173`.
 3. Register an account using the email configured as `ADMIN_EMAIL`.
-4. Set the account's `role` field to `admin` in MongoDB:
-
-```javascript
-db.users.updateOne(
-  { email: "admin@example.com" },
-  { $set: { role: "admin" } }
-);
-```
-
-5. Open `http://localhost:5173/admin` and sign in.
+4. Open `http://localhost:5173/admin` and sign in.
 
 The dashboard initializes the menu from the built-in food list when the database food collection is empty.
 

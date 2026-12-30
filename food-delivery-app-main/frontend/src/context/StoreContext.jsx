@@ -8,7 +8,14 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 const StoreContextProvider = (props) => {
   const [food_list, setFoodList] = useState(defaultFoodList);
-  const [cartItems, setCartItems] = useState({});
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const savedCart = JSON.parse(localStorage.getItem("fd_cart") || "{}");
+      return savedCart && typeof savedCart === "object" ? savedCart : {};
+    } catch {
+      return {};
+    }
+  });
   const [token, setToken] = useState("");
   const [user, setUser] = useState(null); // { name, email }
   const [authError, setAuthError] = useState("");
@@ -23,13 +30,15 @@ const StoreContextProvider = (props) => {
   };
 
   const removeFromCart = (itemId) => {
-    if (cartItems[itemId] === 1) {
-      const newCartItems = { ...cartItems };
-      delete newCartItems[itemId];
-      setCartItems(newCartItems);
-    } else {
-      setCartItems((prev) => ({ ...prev, [itemId]: prev[itemId] - 1 }));
-    }
+    setCartItems((prev) => {
+      const quantity = prev[itemId] || 0;
+      if (quantity <= 1) {
+        const next = { ...prev };
+        delete next[itemId];
+        return next;
+      }
+      return { ...prev, [itemId]: quantity - 1 };
+    });
   };
 
   const getTotalQuantity = () => {
@@ -132,6 +141,7 @@ const StoreContextProvider = (props) => {
     setCartItems({});
     localStorage.removeItem("fd_token");
     localStorage.removeItem("fd_user");
+    localStorage.removeItem("fd_cart");
   };
 
   // Restore session from localStorage on first load
@@ -141,10 +151,21 @@ const StoreContextProvider = (props) => {
     const savedToken = localStorage.getItem("fd_token");
     const savedUser = localStorage.getItem("fd_user");
     if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      try {
+        setToken(savedToken);
+        setUser(JSON.parse(savedUser));
+      } catch {
+        localStorage.removeItem("fd_token");
+        localStorage.removeItem("fd_user");
+        setToken("");
+        setUser(null);
+      }
     }
   }, [refreshFoodList]);
+
+  useEffect(() => {
+    localStorage.setItem("fd_cart", JSON.stringify(cartItems));
+  }, [cartItems]);
 
   // ─── Context Value ────────────────────────────────────────────────────────────
   const contextValue = {
