@@ -104,12 +104,16 @@ npm install
 Update `backend/.env`:
 
 ```env
-MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/food_delivery
+MONGODB_URI=
 JWT_SECRET=replace-with-a-long-random-secret
 ADMIN_EMAIL=admin@example.com
 PORT=4000
 FRONTEND_URL=http://localhost:5173
 ```
+
+For local development, leave `MONGODB_URI` empty. The backend uses an
+embedded MongoDB automatically. Set it to an Atlas or local MongoDB URI for
+persistent storage outside development.
 
 ### 3. Start the backend
 
